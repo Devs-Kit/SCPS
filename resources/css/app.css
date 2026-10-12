@@ -1,0 +1,739 @@
+/* ========================================================================
+   SCHOOL CONTRIBUTION PAYMENT SYSTEM - MODERN CUSTOM STYLES
+   Color Palette: Red, Yellow/Gold, Green, White
+   ======================================================================== */
+
+/* ========================================================================
+   1. CSS VARIABLES & ROOT SETTINGS
+   ======================================================================== */
+:root {
+    /* Primary Colors - Red */
+    --red-dark: #991b1b;
+    --red-medium: #dc2626;
+    --red-light: #ef4444;
+    --red-gradient-start: #991b1b;
+    --red-gradient-end: #dc2626;
+
+    /* Accent Colors - Yellow/Gold */
+    --gold-primary: #f59e0b;
+    --gold-light: #fbbf24;
+    --gold-dark: #d97706;
+    --yellow-accent: #fcd34d;
+
+    /* Success Colors - Green */
+    --green-primary: #10b981;
+    --green-light: #34d399;
+    --green-dark: #059669;
+
+    /* Neutral Colors */
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+    /* Modern Shadows (Softer, more layered) */
+    --shadow-sm: 0 1px 2px 0 rgba(220, 38, 38, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(220, 38, 38, 0.07), 0 2px 4px -1px rgba(220, 38, 38, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(220, 38, 38, 0.08), 0 4px 6px -2px rgba(220, 38, 38, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(220, 38, 38, 0.1), 0 10px 10px -5px rgba(220, 38, 38, 0.04);
+    
+    /* Colored Glows */
+    --shadow-gold: 0 4px 14px 0 rgba(245, 158, 11, 0.35);
+    --shadow-green: 0 4px 14px 0 rgba(16, 185, 129, 0.35);
+    --shadow-red: 0 4px 14px 0 rgba(220, 38, 38, 0.25);
+
+    /* Transitions */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================================================
+   2. GLOBAL STYLES
+   ======================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Modern subtle mesh gradient background using palette colors */
+    background-color: var(--gray-50);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(220, 38, 38, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================================================
+   3. CUSTOM SCROLLBAR
+   ======================================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--red-medium), var(--red-dark));
+    border-radius: 99px;
+    border: 2px solid var(--gray-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--gold-primary), var(--gold-dark));
+}
+
+.auth-page {
+    scrollbar-width: none;
+    overflow: hidden;
+    height: 100vh;
+}
+.auth-page::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========================================================================
+   4. NAVIGATION / HEADER
+   ======================================================================== */
+.navbar-custom {
+    background: rgba(153, 27, 27, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(153, 27, 27, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-custom .nav-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Navigation Links */
+.nav-link-custom {
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 9999px;
+    transition: var(--transition-normal);
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.nav-link-custom:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Active Navigation - Premium Bubble */
+.nav-link-custom.active {
+    color: var(--red-dark);
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+    font-weight: 700;
+    box-shadow: 
+        0 4px 12px rgba(245, 158, 11, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    transform: translateY(-1px);
+}
+
+.nav-link-custom.active:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--yellow-accent) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.5);
+}
+
+.nav-link-custom svg {
+    transition: var(--transition-normal);
+    width: 18px;
+    height: 18px;
+}
+
+/* Navigation Logo */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    transition: var(--transition-normal);
+    letter-spacing: -0.02em;
+}
+
+.nav-logo:hover {
+    transform: translateY(-1px);
+}
+
+.nav-logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+    color: var(--red-dark);
+    border-radius: 50%;
+    box-shadow: var(--shadow-gold);
+}
+
+/* ========================================================================
+   5. CARD STYLES
+   ======================================================================== */
+.card-elegant {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-normal);
+    border: 1px solid rgba(229, 231, 235, 0.6);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle colorful top border reveal on hover */
+.card-elegant::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red-medium), var(--gold-primary), var(--green-primary));
+    opacity: 0;
+    transition: var(--transition-normal);
+}
+
+.card-elegant:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+.card-elegant:hover::before {
+    opacity: 1;
+}
+
+/* Card Header */
+.card-header-red {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--red-medium) 100%);
+    color: var(--white);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header-red::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+    animation: pulse-glow 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* ========================================================================
+   6. BUTTON STYLES
+   ======================================================================== */
+.btn-red, .btn-gold, .btn-green {
+    position: relative;
+    overflow: hidden;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+/* Premium Shine Effect on Hover */
+.btn-red::before, .btn-gold::before, .btn-green::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-red:hover::before, .btn-gold:hover::before, .btn-green:hover::before {
+    left: 100%;
+}
+
+.btn-red {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-medium) 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-red);
+}
+.btn-red:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+    color: var(--red-dark);
+    box-shadow: var(--shadow-gold);
+}
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-light) 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-green);
+}
+.btn-green:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45);
+}
+
+/* Button Active State */
+.btn-red:active, .btn-gold:active, .btn-green:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Ripple Effect Container */
+.btn-red::after, .btn-gold::after, .btn-green::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+.btn-red:active::after, .btn-gold:active::after, .btn-green:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================================================
+   7. FORM INPUTS
+   ======================================================================== */
+.label-elegant {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 0.5rem;
+    transition: var(--transition-normal);
+    letter-spacing: 0.01em;
+}
+
+.input-elegant {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    transition: var(--transition-normal);
+    background: var(--white);
+    color: var(--gray-800);
+    font-family: inherit;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+
+.input-elegant:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-50);
+}
+
+.input-elegant:focus {
+    outline: none;
+    border-color: var(--red-medium);
+    background: var(--white);
+    box-shadow: 
+        0 0 0 4px rgba(220, 38, 38, 0.1),
+        0 4px 6px -1px rgba(220, 38, 38, 0.05);
+    transform: translateY(-1px);
+}
+
+.input-elegant:focus ~ .label-elegant,
+.input-elegant:focus + .label-elegant,
+.label-elegant.active {
+    color: var(--red-dark);
+}
+
+.input-elegant::placeholder {
+    color: var(--gray-300);
+}
+
+textarea.input-elegant {
+    resize: vertical;
+    min-height: 100px;
+}
+
+select.input-elegant {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234b5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+/* Modern Checkbox / Radio */
+input[type="checkbox"].input-elegant,
+input[type="radio"].input-elegant {
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 2px solid var(--gray-300);
+    border-radius: 0.35rem;
+    cursor: pointer;
+    accent-color: var(--red-dark);
+    transition: var(--transition-fast);
+}
+
+input[type="radio"].input-elegant {
+    border-radius: 50%;
+}
+
+/* ========================================================================
+   8. TABLE STYLES
+   ======================================================================== */
+.table-elegant {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-100);
+}
+
+.table-elegant thead {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-medium) 100%);
+    color: var(--white);
+}
+
+.table-elegant th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.table-elegant td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    transition: var(--transition-fast);
+    color: var(--gray-700);
+    font-size: 0.95rem;
+}
+
+.table-elegant tbody tr {
+    transition: var(--transition-fast);
+}
+
+.table-elegant tbody tr:hover {
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.table-elegant tbody tr:hover td {
+    color: var(--red-dark);
+}
+
+.table-elegant tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================================================
+   9. BADGES (Modern "Soft UI" Style)
+   ======================================================================== */
+.badge-red, .badge-gold, .badge-green {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+}
+
+/* Status dot indicator */
+.badge-red::before, .badge-gold::before, .badge-green::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.badge-red {
+    background: rgba(220, 38, 38, 0.08);
+    color: var(--red-dark);
+    border-color: rgba(220, 38, 38, 0.15);
+}
+
+.badge-gold {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--gold-dark);
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+.badge-green {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--green-dark);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* ========================================================================
+   10. ANIMATIONS
+   ======================================================================== */
+.fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.float-animation {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.glow-gold {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+}
+
+.glow-green {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+}
+
+/* ========================================================================
+   11. GRADIENT BACKGROUNDS & TEXT
+   ======================================================================== */
+.gradient-red {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-medium) 50%, var(--red-light) 100%);
+}
+
+.gradient-gold {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--yellow-accent) 100%);
+}
+
+.text-gradient-red {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-gold {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================================================================
+   12. GLASSMORPHISM
+   ======================================================================== */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+}
+
+.glass-red {
+    background: rgba(220, 38, 38, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+}
+
+/* ========================================================================
+   13. LOADING SPINNER
+   ======================================================================== */
+.spinner-red {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(220, 38, 38, 0.1);
+    border-top: 3px solid var(--red-dark);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================================================
+   14. AUTH PAGE SPECIFIC
+   ======================================================================== */
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 1.5rem;
+    box-shadow: 
+        0 25px 50px -12px rgba(220, 38, 38, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle top accent for auth card */
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red-medium), var(--gold-primary));
+}
+
+.auth-card .btn-red,
+.auth-card .btn-gold {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* ========================================================================
+   15. RESPONSIVE DESIGN
+   ======================================================================== */
+@media (max-width: 768px) {
+    .card-elegant {
+        margin: 0.75rem;
+        border-radius: 0.875rem;
+    }
+
+    .table-elegant {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 0.875rem;
+    }
+
+    .table-elegant th,
+    .table-elegant td {
+        padding: 1rem;
+    }
+
+    .nav-link-custom {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+    }
+    
+    .btn-red, .btn-gold, .btn-green {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================================================
+   16. PRINT STYLES
+   ======================================================================== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .card-elegant, .auth-card, .table-elegant {
+        box-shadow: none !important;
+        border: 1px solid var(--gray-300) !important;
+        backdrop-filter: none !important;
+        background: white !important;
+    }
+
+    .card-elegant::before, .auth-card::before {
+        display: none;
+    }
+}
