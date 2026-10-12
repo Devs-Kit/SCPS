@@ -39,10 +39,11 @@ class StudentController extends Controller
             ->pluck('event_id')
             ->toArray();
 
-        // Stats Calculations
-        $totalContributed = Contribution::where('user_id', $user->id)
-            ->whereYear('created_at', date('Y'))
-            ->sum('amount');
+
+$totalContributed = \App\Models\Transaction::where('user_id', $user->id)
+    ->where('type', 'payment')
+    ->where('status', 'completed')
+    ->sum('peso_amount');
 
         $completedPayments = Transaction::where('user_id', $user->id)
             ->where('status', 'completed')
@@ -350,7 +351,7 @@ class StudentController extends Controller
         return view('student.transactions', compact('wallet', 'transactions'));
     }
 
-    public function receipts()
+    public function receipt()
     {
         $user = Auth::user();
         $wallet = Wallet::firstOrCreate(['user_id' => $user->id], ['token_balance' => 0]);

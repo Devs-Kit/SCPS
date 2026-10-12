@@ -28,11 +28,11 @@
 <!-- Stats Cards -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <!-- 1. Total Contributions -->
-    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
-        <p class="text-gray-500 text-sm font-semibold">Total Contributions</p>
-        <p class="text-3xl font-extrabold text-[#991b1b] mt-1">₱{{ number_format($totalContributed, 2) }}</p>
-        <p class="text-xs text-gray-400 mt-1">This semester</p>
-    </div>
+<div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+    <p class="text-gray-500 text-sm font-semibold">Total Contributions</p>
+    <p class="text-3xl font-extrabold text-[#991b1b] mt-1">₱{{ number_format($totalContributed, 2) }}</p>
+    <p class="text-xs text-gray-400 mt-1">All time (Events & Payments)</p>
+</div>
 
     <!-- 2. Completed Payments -->
     <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
