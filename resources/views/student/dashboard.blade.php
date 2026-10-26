@@ -6,33 +6,23 @@
         <h2 class="text-3xl font-extrabold text-white">Dashboard Overview</h2>
         <p class="text-gray-300 text-sm mt-1">Welcome back! Here's your payment summary</p>
     </div>
-    <div x-data="{ open: false }" class="relative">
-        <button @click="open = !open" class="flex items-center space-x-2 bg-amber-400 hover:bg-amber-500 text-[#0a1a4a] font-bold py-3 px-6 rounded-full shadow-lg transition">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="text-lg">₱{{ number_format($wallet->token_balance ?? 0, 0) }} Tokens</span>
-        </button>
 
-        <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-100 p-5 z-50">
-            <h3 class="text-lg font-bold text-[#0a1a4a] mb-3">Your Token Balance</h3>
-            <div class="bg-amber-50 p-4 rounded-lg mb-3 border border-amber-100">
-                <p class="text-xs text-gray-500 uppercase font-semibold">Available Balance</p>
-                <p class="text-3xl font-extrabold text-amber-600">{{ number_format($wallet->token_balance ?? 0, 2) }} <span class="text-sm">TKN</span></p>
-                <p class="text-xs text-gray-500 mt-1">1 Token = 5</p>
-            </div>
-        </div>
+    <!-- ✅ UPDATED: Token display with ENLARGED Token.png image -->
+    <div class="flex items-center gap-3 bg-amber-400 hover:bg-amber-500 text-[#0a1a4a] font-bold py-2.5 px-5 rounded-full shadow-lg transition transform hover:-translate-y-0.5">
+        <!-- Image size increased to h-8 w-8 (32px) -->
+        <img src="{{ asset('images/Token.png') }}" alt="Token Icon" class="h-8 w-8 object-contain">
+        <span class="text-lg">{{ number_format($wallet->token_balance ?? 0, 0) }} Tokens</span>
     </div>
 </div>
 
 <!-- Stats Cards -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <!-- 1. Total Contributions -->
-<div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
-    <p class="text-gray-500 text-sm font-semibold">Total Contributions</p>
-    <p class="text-3xl font-extrabold text-[#991b1b] mt-1">₱{{ number_format($totalContributed, 2) }}</p>
-    <p class="text-xs text-gray-400 mt-1">All time (Events & Payments)</p>
-</div>
+    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+        <p class="text-gray-500 text-sm font-semibold">Total Contributions</p>
+        <p class="text-3xl font-extrabold text-[#991b1b] mt-1">{{ number_format($totalContributed, 2) }}</p>
+        <p class="text-xs text-gray-400 mt-1">All time (Events & Payments)</p>
+    </div>
 
     <!-- 2. Completed Payments -->
     <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
@@ -43,8 +33,9 @@
 
     <!-- 3. Upcoming / Unpaid Events -->
     <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-red-500">
-        <p class="text-gray-500 text-sm font-semibold">Uncoming Events</p>
+        <p class="text-gray-500 text-sm font-semibold">Upcoming Events</p>
         <p class="text-3xl font-extrabold text-red-600 mt-1">{{ $upcomingEventsCount }}</p>
+        <p class="text-xs text-gray-400 mt-1">Requires payment</p>
     </div>
 </div>
 @endsection
@@ -100,9 +91,7 @@
     </a>
 </div>
 
-<!-- ======================================================================= -->
-<!-- ✅ EVENTS SECTION (MOVED TO TOP) -->
-<!-- ======================================================================= -->
+<!-- Events Section -->
 <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
     <h3 class="text-2xl font-bold text-[#0a1a4a] mb-6 flex items-center gap-2">
         <svg class="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,7 +104,6 @@
         @forelse($upcomingEvents as $event)
         <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition bg-gray-50 flex flex-col relative">
             
-            <!-- Status Badge -->
             @if($event->status === 'ongoing')
                 <span class="absolute top-4 right-4 bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded border border-green-200">ONGOING</span>
             @else
@@ -129,7 +117,6 @@
             
             <p class="text-gray-700 text-sm mb-4 flex-grow">{{ $event->description }}</p>
 
-            <!-- Fixed Token Amount Display -->
             <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
                 <div class="flex justify-between items-center">
                     <span class="text-sm font-semibold text-amber-800">Required Tokens:</span>
@@ -140,7 +127,6 @@
                 </div>
             </div>
 
-            <!-- PAYMENT LOGIC -->
             @if($event->status === 'ongoing')
                 @php
                     $hasPaid = in_array($event->id, $paidEventIds ?? []);
@@ -155,9 +141,7 @@
                             </svg>
                             Already Paid
                         </div>
-                        <p class="text-xs text-center text-green-600 mt-2">
-                            Thank you for your contribution!
-                        </p>
+                        <p class="text-xs text-center text-green-600 mt-2">Thank you for your contribution!</p>
                     </div>
                 @else
                     <form action="{{ route('student.contribute') }}" method="POST" class="mt-auto">
@@ -202,7 +186,6 @@
                     </p>
                 </div>
             @endif
-
         </div>
         @empty
         <div class="col-span-full text-center py-10 text-gray-500 bg-gray-50 rounded-xl">
@@ -212,9 +195,7 @@
     </div>
 </div>
 
-<!-- ======================================================================= -->
-<!-- ✅ RECENT TRANSACTIONS (MOVED BELOW EVENTS) -->
-<!-- ======================================================================= -->
+<!-- Recent Transactions -->
 <div class="bg-white rounded-2xl shadow-xl p-8">
     <div class="flex justify-between items-center mb-6">
         <h3 class="text-2xl font-bold text-[#0a1a4a] flex items-center gap-2">

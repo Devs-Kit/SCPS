@@ -11,9 +11,8 @@
         <!-- Header -->
         <div class="auth-header">
             <div class="auth-icon-box">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
-                </svg>
+                <!-- ✅ UPDATED: Logo Image instead of SVG -->
+                <img src="{{ asset('images/Logo.png') }}" alt="SCPS Logo" style="width: 100%; height: 100%; object-fit: contain; padding: 6px;">
             </div>
             <h2 class="auth-title">Welcome Back</h2>
             <p class="auth-subtitle">Sign in to your SCPS account</p>
@@ -46,12 +45,10 @@
                     <input type="password" name="password" id="passwordInput" required class="input-elegant" placeholder="••••••••" style="padding-right: 3rem;">
                     
                     <button type="button" id="togglePassword" class="password-toggle" onclick="togglePasswordVisibility()">
-                        <!-- Eye Icon (Visible) -->
                         <svg id="eyeIcon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
-                        <!-- Eye Off Icon (Hidden) -->
                         <svg id="eyeOffIcon" style="display: none;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
                         </svg>
@@ -86,13 +83,10 @@
         </div>
     </div>
 
-    <!-- ======================================================================= -->
-    <!-- SUCCESS REGISTRATION POPUP MODAL -->
-    <!-- ======================================================================= -->
+    <!-- Success Registration Popup Modal -->
     @if(session('success'))
     <div id="successModal" class="success-modal-overlay">
         <div class="success-modal-box">
-            <!-- Success Icon -->
             <div class="success-icon-wrapper">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
@@ -112,7 +106,6 @@
     </div>
 
     <script>
-        // Auto-hide the modal after 8 seconds
         setTimeout(function() {
             const modal = document.getElementById('successModal');
             if (modal) {
