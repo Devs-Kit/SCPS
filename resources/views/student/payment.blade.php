@@ -164,10 +164,6 @@
                         <label class="label-elegant">Tokens <span class="text-red-500">*</span></label>
                         <input type="number" name="tokens_display" id="tokensInput" placeholder="0" min="1" step="1" required class="input-elegant">
                     </div>
-                    <div>
-                        <label class="label-elegant">Amount (₱) <span class="text-red-500">*</span></label>
-                        <input type="number" name="amount" id="amountInput" placeholder="0.00" min="1" step="0.01" required class="input-elegant">
-                    </div>
                 </div>
 
                 <button type="submit" class="btn-gold w-full py-3.5 text-lg flex items-center justify-center gap-2">

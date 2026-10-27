@@ -175,6 +175,8 @@ $totalContributed = \App\Models\Transaction::where('user_id', $user->id)
             $transaction->update(['blockchain_hash' => $block->hash]);
             DB::commit();
 
+            Mail::to($user->email)->send(new PaymentReceiptMail($transaction));
+
             return back()->with('success', "Payment for '{$customPayment->title}' successful! Used {$customPayment->token_amount} tokens.");
         } catch (\Exception $e) {
             DB::rollBack();

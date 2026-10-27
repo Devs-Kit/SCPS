@@ -450,7 +450,6 @@ class AdminController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'category' => 'required|in:Capital Build-up,Membership,Absent on Event,Jersey Fee,ITS,Library Fee,Laboratory Fee,Miscellaneous Fee,Athletic Fee,Cultural Fee,Other',
-            'custom_category' => 'required_if:category,Other|string|max:255',
             'peso_amount' => 'required|numeric|min:5',
             'expiration_date' => 'required|date|after:today',
         ]);

@@ -127,7 +127,9 @@
                         </div>
                         <div>
                             <label class="label-elegant">Tokens</label>
-                            <input type="number" name="target_tokens" placeholder="e.g., 1000" min="0" class="input-elegant">
+                            <!-- ✅ UPDATED: Min 1, Step 1, Required -->
+                            <input type="number" name="target_tokens" placeholder="e.g., 5" min="1" step="1" required class="input-elegant">
+                            <p class="text-xs text-gray-500 mt-1">Minimum 1 token. (1 Token = ₱{{ config('scps.token_rate', 5) }})</p>
                         </div>
                         <div>
                             <label class="label-elegant">Course</label>
@@ -196,7 +198,6 @@
                                 </td>
                                 <td class="px-6 py-4 text-center">
                                     <div class="flex items-center justify-center gap-3">
-                                        <!-- ✅ EDIT BUTTON (Opens Modal) -->
                                         <button type="button" 
                                             class="edit-event-btn text-blue-600 hover:text-blue-700 font-semibold text-sm flex items-center gap-1 hover:underline"
                                             data-id="{{ $event->id }}"
@@ -211,7 +212,6 @@
                                             Edit
                                         </button>
 
-                                        <!-- DELETE BUTTON -->
                                         <form action="{{ route('admin.deleteEvent', $event->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this event? This action cannot be undone.');" class="inline">
                                             @csrf
                                             @method('DELETE')
@@ -293,7 +293,9 @@
                         </div>
                         <div>
                             <label class="label-elegant">Amount (₱)</label>
-                            <input type="number" name="peso_amount" id="pesoAmount" required min="1" class="input-elegant" placeholder="0.00">
+                            <!-- ✅ UPDATED: Min 5, Step 5, Required -->
+                            <input type="number" name="peso_amount" id="pesoAmount" required min="5" step="5" class="input-elegant" placeholder="e.g., 5, 10, 15">
+                            <p class="text-xs text-gray-500 mt-1">Amount must be a multiple of 5. Minimum ₱5.00.</p>
                         </div>
                         <div>
                             <label class="label-elegant">Expiration Date</label>
@@ -432,7 +434,7 @@
                 
                 <div>
                     <label class="label-elegant">Tokens</label>
-                    <input type="number" name="target_tokens" id="edit_target_tokens" min="0" class="input-elegant">
+                    <input type="number" name="target_tokens" id="edit_target_tokens" min="1" step="1" required class="input-elegant">
                 </div>
                 
                 <div>
@@ -461,9 +463,14 @@
 // Dynamic token rate from config to ensure accuracy
 const TOKEN_RATE = {{ config('scps.token_rate', 5) }};
 
+// ✅ NEW: Real-time validation to block numbers not divisible by 5
 document.getElementById('pesoAmount').addEventListener('input', function() {
-    const peso = parseFloat(this.value) || 0;
-    const tokens = Math.ceil(peso / TOKEN_RATE);
+    const peso = parseFloat(this.value);
+    if (peso > 0 && peso % TOKEN_RATE !== 0) {
+        this.setCustomValidity(`Amount must be a multiple of ${TOKEN_RATE} (e.g., 5, 10, 15)`);
+    } else {
+        this.setCustomValidity('');
+    }
 });
 
 // =======================================================================
@@ -471,17 +478,13 @@ document.getElementById('pesoAmount').addEventListener('input', function() {
 // =======================================================================
 document.querySelectorAll('.edit-event-btn').forEach(button => {
     button.addEventListener('click', function() {
-        // Populate form fields with data from the button's data attributes
         document.getElementById('edit_title').value = this.dataset.title;
         document.getElementById('edit_description').value = this.dataset.description;
         document.getElementById('edit_event_date').value = this.dataset.date;
         document.getElementById('edit_target_tokens').value = this.dataset.tokens;
         document.getElementById('edit_course').value = this.dataset.course || '';
         
-        // Set the form action URL dynamically
         document.getElementById('editEventForm').action = `/admin/event/${this.dataset.id}`;
-        
-        // Show modal
         document.getElementById('editEventModal').classList.remove('hidden');
     });
 });
@@ -490,7 +493,6 @@ function closeEditModal() {
     document.getElementById('editEventModal').classList.add('hidden');
 }
 
-// Close modal when clicking outside of it
 document.getElementById('editEventModal').addEventListener('click', function(e) {
     if (e.target === this) {
         closeEditModal();

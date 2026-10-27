@@ -16,13 +16,13 @@ return new class extends Migration
                'Capital Build-up', 
                'Membership', 'Absent on Event', 
                'Jersey Fee', 
-                'ITS', 
-                'Library Fee',
-                'Laboratory Fee',
-                'Miscellaneous Fee', 
-                'Athletic Fee',
-                'Cultural Fee',
-                'Other'
+               'ITS', 
+               'Library Fee',
+               'Laboratory Fee',
+               'Miscellaneous Fee', 
+               'Athletic Fee',
+               'Cultural Fee',
+               'Other'
             ]);
             $table->decimal('peso_amount', 10, 2);
             $table->decimal('token_amount', 10, 2);
